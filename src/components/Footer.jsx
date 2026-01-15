@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 export const Footer = () => {
   const [footerData, setFooterData] = useState(null);
@@ -14,40 +15,51 @@ export const Footer = () => {
         const data = await res.json();
         setFooterData(data);
       } catch (error) {
-        console.error("failed to fetch footer:", err);
+        console.error("failed to fetch footer:", error);
       }
     }
     fetchFooter();
   }, []);
 
-  if (!footerData) return null; // or a loader
+  if (!footerData) return null;
 
   return (
-    <>
-      <div className=" bg-black text-white h-60">
-        <div className="flex justify-around gap-150 items-center border-b-2 h-40">
-          <div>
+    <footer className="bg-black text-white ">
+      {/* Top section */}
+      <div className="border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            {/* Logo */}
             <a href={footerData.logo.link}>
-              <img
+              <Image
                 src={footerData.logo.image}
                 alt={footerData.logo.title}
-                height={150}
-                width={200}
+                width={160}
+                height={60}
               />
             </a>
+
+            {/* Menu */}
+            <div className="flex flex-wrap justify-center gap-4 text-sm">
+              {footerData.menu.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.path}
+                  className="hover:underline"
+                >
+                  {item.title}
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="flex gap-4 m-4">
-            {footerData.menu.map((item) => (
-              <a className="border rounded p-1" href={item.path} key={item.id}>
-                {item.title}
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="w-full text-center py-4 text-gray-500 text-sm">
-          {new Date().getFullYear()} © ChineWood.Tv | All Rights Reserved.
         </div>
       </div>
-    </>
+
+      {/* Bottom copyright */}
+      <div className="text-center py-4 text-gray-400 text-sm">
+        {new Date().getFullYear()} © CineWood.tv | All Rights Reserved.
+      </div>
+    </footer>
   );
 };

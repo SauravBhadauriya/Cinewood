@@ -48,8 +48,31 @@ export default function WebSeries() {
             </div>
             </div>
         </div>
-        <div className="grid grid-cols-5 gap-10 justify-items-center items-center text-center bg-black">
-            {webSeries.map((item, index) => (
+        
+         <div className="grid grid-cols-1 md:grid-cols-2 pb-16 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-10 justify-items-center  text-center bg-black">
+                        {webSeries.map((item, index) => (
+                          <Card key={index} className="w-56  bg-gray-800 text-white">
+                            <CardHeader className="p-0 ">
+                              <Image
+                                src={item.image}
+                                alt={item.title}
+                                width={300}
+                                height={420}
+                                className="w-full h-80 object-cover rounded-t-xl"
+                              />
+                
+                              <CardTitle className="mt-2 text-sm text-center">
+                                {item.title}
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <CardDescription>{item.description}</CardDescription>
+                            </CardContent>
+                          </Card>
+                        ))}
+                      </div>
+       
+{/*            
                <Card className="w-50 bg-gray-800 text-white">
   <CardHeader className="p-0">
     <Image
@@ -70,7 +93,7 @@ export default function WebSeries() {
 </Card>
 
             ))}
-        </div>
+        </div> */}
         </>
   );
 }
